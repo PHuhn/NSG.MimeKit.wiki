@@ -1,3 +1,16 @@
+'''An example: '''This sample shows how to e-mail a message with an attachment:
+<source lang="csharp">
+using MimeKit;
+using MailKit.Net.Smtp;
+...
+    Extensions.NewMimeMessage().From(_fromAddress).To(_toAddress)
+        .Subject(_subject).Body(
+            Extensions.TextBody(_message)
+                .Attachment(_buffer, "Text.txt", "text/plain;charset=utf-8")
+        ).SendAsync();
+</source>
+This assumes SMTP host of '''localhost''', SMTP port number of '''25''', enable SSL of '''false''' and no connection required.  Those options do exist, see '''Send''' and '''SendAsync''' at the bottom.
+
 = Assembly: MimeKit.Extensions =
 = Namespace: MimeKit =
 Namespace of MimeKit. MimeKit is an external namespace from the 
@@ -243,18 +256,19 @@ A new BodyBuilder to allow fluent design.
 ==== Attachment(BodyBuilder, Byte[], String, String) ====
 Add an attachment to the mail message.
 
-'''For example: '''This sample shows how to call this constructor.
-
-    using MimeKit;
-    using MailKit.Net.Smtp;
-    ...
+'''For example: '''This sample shows how to call attachment:
+<source lang="csharp">
+using MimeKit;
+using MailKit.Net.Smtp;
+...
     MimeMessage _email = (new MimeMessage())
         .From(_fromAddress).To(_toAddress)
         .Subject(_subject).Body(
             Extensions.TextBody(_message)
                 .Attachment(_buffer, "Text.txt", "text/plain;charset=utf-8")
         );
- 
+</source>
+
 
 ===== Parameters =====
 ====== displayName ======
