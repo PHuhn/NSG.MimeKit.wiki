@@ -1,0 +1,175 @@
+= Assembly: NSG.MimeKit.IMAP =
+== Class: MimeKit.NSG.EmailData ==
+Simple representation of an email message
+
+
+----
+
+
+=== Constructors ===
+==== MimeKit.NSG.EmailData() ====
+Parameterless constructor
+
+
+----
+
+
+==== MimeKit.NSG.EmailData(MimeKit.MimeMessage, String) ====
+Conversion from MimeMessage constructor
+===== Parameters =====
+====== message ======
+
+====== uId ======
+
+
+
+----
+
+
+=== Methods ===
+==== ToString() ====
+Create a 'to string'.
+
+
+----
+
+
+== Class: MimeKit.NSG.NSG_IMap ==
+Set of IMAP retrieval methods:
+*  
+*  
+*  
+*  
+*  
+
+
+
+----
+
+
+=== Constructors ===
+==== MimeKit.NSG.NSG_IMap(MimeKit.NSG.EmailSettings) ====
+Constructor requiring an EmailSettings class.
+===== Parameters =====
+====== emailSettings ======
+
+
+
+----
+
+
+=== Methods ===
+==== imap_Authenticate(MailKit.Net.Imap.ImapClient) ====
+Connect/authenticate to a IMAP server.
+===== System.Exception =====
+===== Parameters =====
+====== client ======
+
+===== Return Value =====
+True if success, false if failed
+
+
+----
+
+
+==== RetrieveFolders() ====
+Get all server's folders.
+Code based upon the follwing:
+https://www.youtube.com/watch?v=qsKJUDyj0uE
+Google:
+INBOX
+Personal
+Receipts
+Travel
+Work
+[Gmail]
+[Gmail]/All Mail
+[Gmail]/Drafts
+[Gmail]/Important
+[Gmail]/Sent Mail
+[Gmail]/Spam
+[Gmail]/Starred
+[Gmail]/Trash
+philhuhn@yahoo.com
+Yahoo:   
+Archive
+Bulk
+Draft
+Inbox
+Sent
+Trash
+===== Return Value =====
+List of strings
+
+
+----
+
+
+==== RetrieveMessages(String) ====
+Get all email messages for the specific mailbox folder.
+===== Parameters =====
+====== mailBoxFolder ======
+
+===== Return Value =====
+List of EmailData
+
+
+----
+
+
+==== GetEmailDataWithUniqueId(MailKit.IMailFolder,MailKit.UniqueId) ====
+Internal method, assuming opened folder
+===== Parameters =====
+====== folder ======
+
+====== uniqueId ======
+
+===== Return Value =====
+EmailData
+
+
+----
+
+
+==== RetrieveMessagesAfter(String, DateTime) ====
+
+===== Parameters =====
+====== mailBoxFolder ======
+
+====== afterDate ======
+
+===== Return Value =====
+List of EmailData
+
+
+----
+
+
+==== GetMessage(String, String) ====
+Get a single MimeMessage via message id
+===== Parameters =====
+====== mailBoxFolder ======
+
+====== messageId ======
+
+===== Return Value =====
+MimeMessage
+
+
+----
+
+
+==== GetEmailData(String,MailKit.UniqueId) ====
+Get a single EmailData via unique id
+===== Parameters =====
+====== mailBoxFolder ======
+
+====== uniqueId ======
+
+===== Return Value =====
+EmailData
+
+
+----
+
+
