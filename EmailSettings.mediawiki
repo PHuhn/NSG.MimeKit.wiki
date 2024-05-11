@@ -72,7 +72,7 @@ Connect to the email host with app password or user password.
 Most likely a 16 letter app password
 === Methods ===
 ==== ToString() ====
-Create a 'to string'.
+Override the default 'to string' with the actual values of the instance.
 
 
 ----
