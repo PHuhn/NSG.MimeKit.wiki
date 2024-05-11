@@ -36,11 +36,11 @@ Create a 'to string'.
 
 == Class: MimeKit.NSG.NSG_IMap ==
 Set of IMAP retrieval methods:
-*  
-*  
-*  
-*  
-*  
+* bool imap_Authenticate(ImapClient client)
+* Task&lt;List&lt;string&gt;&gt; RetrieveFolders()
+* Task&lt;List&lt;EmailData&gt;&gt; RetrieveMessagesAfter(string mailBoxFolder, DateTime afterDate)
+* Task&lt;MimeMessage&gt; GetMessage(string mailBoxFolder, string messageId)
+* Task&lt;EmailData&gt; GetEmailData(string mailBoxFolder, UniqueId uniqueId)
 
 
 
@@ -74,7 +74,7 @@ True if success, false if failed
 
 ==== RetrieveFolders() ====
 Get all server's folders.
-Code based upon the follwing:
+Code based upon the following:
 https://www.youtube.com/watch?v=qsKJUDyj0uE
 Google:
 INBOX
@@ -90,7 +90,7 @@ Work
 [Gmail]/Spam
 [Gmail]/Starred
 [Gmail]/Trash
-philhuhn@yahoo.com
+phil@yahoo.com
 Yahoo:   
 Archive
 Bulk
